@@ -66,6 +66,10 @@ The rules in `references/writing-style.md` apply in full, and the same hard bans
 
 Unlike an Alert, a digest's lettered and roman lists do **not** take "и" before the final item. Every item ends with a plain semicolon and the last one with a full stop.
 
+**References to provisions are abbreviated** in running text: `ст.`, `п.`, `пп.`, `ч.`, `абз.` — in every grammatical case, including at the start of a sentence (*"Ст. 20.1 Закона об иностранных инвестициях позволяет…"*). "Статья" and "пункт" are spelled out only inside the verbatim official title of an act, where nothing may be changed (*"…«О внесении изменения в статью 6 Федерального закона…»"*). "Подпункт" keeps its own abbreviation `подп.` and is never shortened to `п.`. The December 2026 issue was abbreviated this way end to end at the partner's request.
+
+**Acts used more than once get a short defined name** at first mention, abbreviation-style where that reads naturally: `(далее – «Закон об иностранных инвестициях»)`, `(далее – «ФОИВ»)`, `(далее – «ЦОД»)`, `(далее – «ФЗ № 390»)`.
+
 ## Cover
 
 All three cover paragraphs use the `Normal` style with direct formatting on top — they are not headings, and the `Title` style is not used.
@@ -94,7 +98,8 @@ Each item is a self-contained block with this exact shape, in this order:
    - `СУДЕБНАЯ ПРАКТИКА` — court decisions, always its own final section
    These are the only three tags observed — don't invent new ones without the user's sign-off. Because the tag is `SBLENGL1`, it takes the section number automatically (1, 2, 3), which is what makes item numbers come out as 1.1, 2.1, 3.1.
 2. **Item number**: `<section>.<order>` — produced by the `SBLENGL2` style, never typed. The first digit follows from the tag's position (1 = ОСОБЕННО ВАЖНО, 2 = ТАКЖЕ ИНТЕРЕСНО, 3 = СУДЕБНАЯ ПРАКТИКА), the second is the sequence within that tag.
-3. **Headline**: `SBLENGL2`, numbered. One declarative sentence stating what happened, agent-first ("Правительство РФ внесло...", "Государственная дума приняла...", "Президент подписал...", "Верховный суд защитил..."). Not a question, not a teaser.
+3. **Headline**: `SBLENGL2`, numbered. One declarative sentence stating what happened, agent-first ("Правительство РФ внесло...", "Государственная дума приняла...", "Президент подписал...", "Верховный суд защитил..."). Not a question, not a teaser. **No full stop at the end of the headline** — the partner pass over the December 2026 issue stripped the trailing period from every item headline in the digest.
+   The headline must be covered by the body. In the same pass a block was cut from an item but its headline kept promising it ("…а операции недружественных нерезидентов приостановлены" over a body that no longer mentioned the suspension). Before delivery, read each headline against its own item and fix whichever is wrong.
 4. **Body**: `SBLENGL2` with `numId 0` so it sits under the headline without taking its own number. One to a few short paragraphs, third person, factual. Complex provisions are broken into lettered sub-items at `SBLENGL3` and, where the source itself has that depth, roman-numeral sub-sub-items at `SBLENGL4` — again numbered by the style, not typed. Keep numbers, dates, article references exact and in the same place they'd appear in the source law.
 5. **Citation line**, `SBLENGL3` with `numId 0`, verbatim official title with number, at the end of the item:
    - Bill: `Законопроект № XXXXXXX-X «[full official title]»`
@@ -108,7 +113,7 @@ Each item is a self-contained block with this exact shape, in this order:
 
 The coverage window starts the day after the previous issue's window ends, so ask for or check the previous issue before choosing the period. Do not leave gaps.
 
-When a development already covered in a previous digest has progressed (e.g. a bill moves from first to second/third reading), open the item with a short pointer — *"Подробнее о законопроекте мы писали ранее"* — then give only the delta, not a re-explanation of the whole thing.
+When a development already covered in a previous digest has progressed (e.g. a bill moves from first to second/third reading), open the item with a short pointer — *"Как мы писали ранее, …"* — then give only the delta, not a re-explanation of the whole thing. **Hyperlink that pointer to the earlier issue** as published on the firm's site: `https://www.stonebridgelegal.ru/media/files/Daydzhest_zakonodatelstva_<Month>_<Year>.pdf` (e.g. `…_August_2026.pdf`). The December 2026 issue does exactly this where it recaps Указ № 604 from the August issue. Check the link opens before using it; the file name pattern is a guess until confirmed for the month you need.
 
 A development that fell inside the previous window but was not covered there can be picked up in the current issue rather than dropped. Say so when handing the draft over, so the reviewer knows why an item is dated before the period line.
 
