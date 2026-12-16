@@ -62,9 +62,13 @@ For a pending case (an **определение о передаче**) the shape
 
 ## Text conventions
 
-The rules in `references/writing-style.md` apply in full, and the same hard bans as for Alerts: **no "ё" and no em dash "—" anywhere** in the delivered text (hyphen with spaces instead; en dash only inside numeric ranges). Defined terms introduced with `(далее - «X»)` are set in **bold italic** — italic alone is wrong, and the bold+italic run covers the guillemets too: ***«Указ № 604»***. Placeholders awaiting a real number or date are highlighted yellow.
+The rules in `references/writing-style.md` apply in full, and the same hard bans as for Alerts: **no "ё" and no em dash "—" anywhere** in the delivered text. Inside a defined-term parenthetical the digest uses an **en dash**: `(далее – «Указ № 604»)`. Everywhere else in running text a dash is a **hyphen with spaces**. Defined terms themselves are set in **bold italic** - italic alone is wrong, and the bold+italic run covers the guillemets too: ***«Указ № 604»***. Placeholders awaiting a real number or date are highlighted yellow.
 
 Unlike an Alert, a digest's lettered and roman lists do **not** take "и" before the final item. Every item ends with a plain semicolon and the last one with a full stop.
+
+**References to provisions are abbreviated** in running text: `ст.`, `п.`, `пп.`, `ч.`, `абз.` — in every grammatical case, including at the start of a sentence (*"Ст. 20.1 Закона об иностранных инвестициях позволяет…"*). "Статья" and "пункт" are spelled out only inside the verbatim official title of an act, where nothing may be changed (*"…«О внесении изменения в статью 6 Федерального закона…»"*). "Подпункт" keeps its own abbreviation `подп.` and is never shortened to `п.`. The December 2026 issue was abbreviated this way end to end at the partner's request.
+
+**Acts used more than once get a short defined name** at first mention, abbreviation-style where that reads naturally: `(далее – «Закон об иностранных инвестициях»)`, `(далее – «ФОИВ»)`, `(далее – «ЦОД»)`, `(далее – «ФЗ № 390»)`.
 
 ## Cover
 
@@ -94,7 +98,8 @@ Each item is a self-contained block with this exact shape, in this order:
    - `СУДЕБНАЯ ПРАКТИКА` — court decisions, always its own final section
    These are the only three tags observed — don't invent new ones without the user's sign-off. Because the tag is `SBLENGL1`, it takes the section number automatically (1, 2, 3), which is what makes item numbers come out as 1.1, 2.1, 3.1.
 2. **Item number**: `<section>.<order>` — produced by the `SBLENGL2` style, never typed. The first digit follows from the tag's position (1 = ОСОБЕННО ВАЖНО, 2 = ТАКЖЕ ИНТЕРЕСНО, 3 = СУДЕБНАЯ ПРАКТИКА), the second is the sequence within that tag.
-3. **Headline**: `SBLENGL2`, numbered. One declarative sentence stating what happened, agent-first ("Правительство РФ внесло...", "Государственная дума приняла...", "Президент подписал...", "Верховный суд защитил..."). Not a question, not a teaser.
+3. **Headline**: `SBLENGL2`, numbered. One declarative sentence stating what happened, agent-first ("Правительство РФ внесло...", "Государственная дума приняла...", "Президент подписал...", "Верховный суд защитил..."). Not a question, not a teaser. **No full stop at the end of the headline** — the partner pass over the December 2026 issue stripped the trailing period from every item headline in the digest.
+   The headline must be covered by the body. In the same pass a block was cut from an item but its headline kept promising it ("…а операции недружественных нерезидентов приостановлены" over a body that no longer mentioned the suspension). Before delivery, read each headline against its own item and fix whichever is wrong.
 4. **Body**: `SBLENGL2` with `numId 0` so it sits under the headline without taking its own number. One to a few short paragraphs, third person, factual. Complex provisions are broken into lettered sub-items at `SBLENGL3` and, where the source itself has that depth, roman-numeral sub-sub-items at `SBLENGL4` — again numbered by the style, not typed. Keep numbers, dates, article references exact and in the same place they'd appear in the source law.
 5. **Citation line**, `SBLENGL3` with `numId 0`, verbatim official title with number, at the end of the item:
    - Bill: `Законопроект № XXXXXXX-X «[full official title]»`
@@ -108,7 +113,7 @@ Each item is a self-contained block with this exact shape, in this order:
 
 The coverage window starts the day after the previous issue's window ends, so ask for or check the previous issue before choosing the period. Do not leave gaps.
 
-When a development already covered in a previous digest has progressed (e.g. a bill moves from first to second/third reading), open the item with a short pointer — *"Подробнее о законопроекте мы писали ранее"* — then give only the delta, not a re-explanation of the whole thing.
+When a development already covered in a previous digest has progressed (e.g. a bill moves from first to second/third reading), open the item with a short pointer — *"Как мы писали ранее, …"* — then give only the delta, not a re-explanation of the whole thing. **Hyperlink that pointer to the earlier issue** as published on the firm's site: `https://www.stonebridgelegal.ru/media/files/Daydzhest_zakonodatelstva_<Month>_<Year>.pdf` (e.g. `…_August_2026.pdf`). The December 2026 issue does exactly this where it recaps Указ № 604 from the August issue. Check the link opens before using it; the file name pattern is a guess until confirmed for the month you need.
 
 A development that fell inside the previous window but was not covered there can be picked up in the current issue rather than dropped. Say so when handing the draft over, so the reviewer knows why an item is dated before the period line.
 
@@ -144,6 +149,38 @@ for p in d:
 ```
 
 Old text always precedes new text in the interleaved stream, so the second of a pair is the rule in force. Verify any figure that changed by locating the surviving black text around it before writing a number into the digest.
+
+### Entry into force is read from the act's last article, never from a summary
+
+The most damaging error found in a partner review of a digest was an inverted commencement date: the item said the law "вступает в силу с 1 октября 2026 года, за исключением отдельных положений", when its final article said the opposite - in force on publication, with one article deferred to 1 October. КонсультантПлюс's annotation and the press coverage both stated the deferred date prominently, and neither made clear which half was the exception.
+
+So for every act in a digest, open its **final article** (`Статья N` on the last `cons_doc_LAW_<n>/<hash>/` sub-page) and read the commencement clause verbatim. The pattern "вступает в силу со дня официального опубликования, за исключением статьи X … Статья X вступает в силу с [date]" is common and inverts easily. Name in the item which provision carries the deferred date, not just the date.
+
+Where an act carries no commencement clause at all, do not present the default as if it came from the document: say so and cite the default rule, e.g. "Специальной нормы о вступлении в силу постановление не содержит, поэтому по общему правилу п. 6 Указа Президента РФ от 23.05.1996 № 763 оно вступает в силу по истечении 7 дней после дня официального опубликования."
+
+### An item's own numbers must reconcile
+
+A reviewer will divide the figures in an item by each other. If a court reduced an award to a stated sum, the facts quoted in the item have to produce that sum: when the digest gave the plot area as the claimant's 800 кв. м but the appellate court had computed from the technical passport's 252 кв. м and the 915 336 руб. 30 коп. actually paid, the arithmetic was out by a factor of four and the item read as wrong even though every individual number was accurate. Before delivery, recompute any figure the item implies, and if a source uses two different values for the same quantity, give both and say whose each is.
+
+### A second lettered list inside one item
+
+`SBLENGL3` letters restart only when the level above advances, so a second lettered list inside the same `SBLENGL2` item continues from where the first stopped: (a)-(d) for the first list, then (e)-(i) for the second. To restart it, add one `w:num` to `numbering.xml` pointing at the same `abstractNumId` with a start override at the letter level, then put that `numId` on **every** paragraph of the second list:
+
+```xml
+<!-- numbering.xml -->
+<w:num w:numId="7"><w:abstractNumId w:val="0"/>
+  <w:lvlOverride w:ilvl="2"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+```
+```xml
+<!-- each paragraph of the second list -->
+<w:pStyle w:val="SBLENGL3"/><w:numPr><w:ilvl w:val="2"/><w:numId w:val="7"/></w:numPr>
+```
+
+Lists elsewhere in the document stay on the original `numId` and keep their own restart behaviour. Check the ilvl and numId the styles actually use before copying these values: in the firm template `SBLENGL1`-`SBLENGL4` are ilvl 0-3 on `numId 2` (abstractNum 0).
+
+### Preserving hyperlinks when rebuilding a paragraph
+
+Citation lines are hyperlinks. Rebuilding a paragraph from its `<w:pPr>` plus a fresh run silently drops the `<w:hyperlink>` wrapper (or the `fldChar`/`instrText` field pair, which is how Word writes them when the link was typed rather than inserted from a rel). After any batch of paragraph-level edits, count `<w:hyperlink` and `HYPERLINK` occurrences against the original and restore anything lost.
 
 ## Register
 
